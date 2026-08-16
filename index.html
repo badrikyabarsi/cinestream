@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CineStream - Discover trending movies, top rated cinema, trailers, and create your custom watchlist.">
+  <title>CineStream | Modern Movie Experience</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <div class="brand-logo" id="brand-logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="20" x="2" y="2" rx="2.18" ry="2.18"></rect>
+            <line x1="7" x2="7" y1="2" y2="22"></line>
+            <line x1="17" x2="17" y1="2" y2="22"></line>
+            <line x1="2" x2="22" y1="12" y2="12"></line>
+            <line x1="2" x2="7" y1="7" y2="7"></line>
+            <line x1="2" x2="7" y1="17" y2="17"></line>
+            <line x1="17" x2="22" y1="17" y2="17"></line>
+            <line x1="17" x2="22" y1="7" y2="7"></line>
+          </svg>
+        </div>
+        <span>Cine<span class="gradient-text">Stream</span></span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="nav-menu">
+        <button class="nav-link active" data-filter="all" id="nav-all">Home</button>
+        <button class="nav-link" data-filter="trending" id="nav-trending">Trending</button>
+        <button class="nav-link" data-filter="top_rated" id="nav-top-rated">Top Rated</button>
+        <button class="nav-link" data-filter="Action" id="nav-action">Action</button>
+        <button class="nav-link" data-filter="Sci-Fi" id="nav-scifi">Sci-Fi</button>
+      </nav>
+
+      <!-- Search & Watchlist -->
+      <div class="nav-actions">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="movie-search-input" placeholder="Search movies, genres, actors..." autocomplete="off">
+          <button id="clear-search-btn" class="clear-search hidden" title="Clear search">✕</button>
+        </div>
+
+        <button class="watchlist-btn" id="watchlist-toggle-btn" title="View Watchlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="watchlist-text">Watchlist</span>
+          <span class="watchlist-count" id="watchlist-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Spotlight Section -->
+  <section class="hero-section" id="hero-spotlight">
+    <div class="hero-backdrop" id="hero-backdrop"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="live-dot"></span> FEATURED SPOTLIGHT
+      </div>
+      <h1 class="hero-title" id="hero-title">Dune: Part Two</h1>
+      <div class="hero-meta">
+        <span class="badge quality">4K ULTRA HD</span>
+        <span class="badge rating"><span class="star">★</span> 8.6 / 10</span>
+        <span class="meta-item">2024</span>
+        <span class="meta-item">2h 46m</span>
+        <span class="meta-genre">Sci-Fi • Adventure • Drama</span>
+      </div>
+      <p class="hero-description" id="hero-description">
+        Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the universe.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" id="hero-watch-trailer-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Watch Trailer
+        </button>
+        <button class="btn btn-secondary" id="hero-add-watchlist-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          Add to Watchlist
+        </button>
+        <button class="btn btn-glass" id="hero-details-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          More Info
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+    <!-- Filter & Sort Bar -->
+    <section class="controls-bar" id="controls-section">
+      <div class="genre-scroll-container">
+        <div class="genre-pills" id="genre-pills">
+          <button class="genre-pill active" data-genre="all">All Movies</button>
+          <button class="genre-pill" data-genre="Action">Action</button>
+          <button class="genre-pill" data-genre="Sci-Fi">Sci-Fi</button>
+          <button class="genre-pill" data-genre="Drama">Drama</button>
+          <button class="genre-pill" data-genre="Animation">Animation</button>
+          <button class="genre-pill" data-genre="Thriller">Thriller</button>
+          <button class="genre-pill" data-genre="Adventure">Adventure</button>
+          <button class="genre-pill" data-genre="Crime">Crime</button>
+        </div>
+      </div>
+
+      <div class="sort-wrapper">
+        <label for="sort-select" class="sort-label">Sort by:</label>
+        <select id="sort-select" class="sort-dropdown">
+          <option value="popularity">🔥 Popularity</option>
+          <option value="rating-desc">⭐ Highest Rating</option>
+          <option value="year-desc">📅 Newest First</option>
+          <option value="title-asc">🔤 Title (A - Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Results Header -->
+    <div class="section-header">
+      <div class="section-title-wrapper">
+        <h2 class="section-title" id="catalog-title">Explore All Movies</h2>
+        <span class="movie-count-badge" id="results-count">12 titles</span>
+      </div>
+      <div class="active-filters" id="active-filters"></div>
+    </div>
+
+    <!-- Movie Cards Grid -->
+    <div class="movies-grid" id="movies-grid">
+      <!-- Generated dynamically by app.js -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state hidden" id="empty-state">
+      <div class="empty-icon">🎬</div>
+      <h3>No Movies Found</h3>
+      <p>We couldn't find any movie matching your search or filters.</p>
+      <button class="btn btn-primary reset-filter-btn" id="reset-filter-btn">Reset All Filters</button>
+    </div>
+  </main>
+
+  <!-- Movie Detail Modal -->
+  <div class="modal-backdrop" id="movie-modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="modal-close-btn" title="Close modal">✕</button>
+      <div class="modal-content-wrapper" id="modal-content">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Watchlist Slide-out Drawer -->
+  <div class="drawer-backdrop" id="watchlist-drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <h3>My Watchlist</h3>
+          <span class="drawer-badge" id="drawer-count">0</span>
+        </div>
+        <button class="drawer-close-btn" id="drawer-close-btn" title="Close drawer">✕</button>
+      </div>
+      <div class="drawer-body" id="watchlist-items-container">
+        <!-- Watchlist items rendered dynamically -->
+      </div>
+      <div class="drawer-footer" id="drawer-footer">
+        <button class="btn btn-outline-danger" id="clear-watchlist-btn">Clear Watchlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo-icon small">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect width="20" height="20" x="2" y="2" rx="2.18" ry="2.18"></rect>
+            <line x1="7" x2="7" y1="2" y2="22"></line>
+            <line x1="17" x2="17" y1="2" y2="22"></line>
+            <line x1="2" x2="22" y1="12" y2="12"></line>
+          </svg>
+        </div>
+        <span>Cine<span class="gradient-text">Stream</span></span>
+      </div>
+      <p class="footer-text">Built with HTML5, CSS3, & Modern JavaScript. Enjoy cinema at your fingertips.</p>
+      <div class="footer-links">
+        <a href="#hero-spotlight">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
